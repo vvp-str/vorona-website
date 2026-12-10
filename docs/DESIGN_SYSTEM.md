@@ -6,4 +6,6 @@ The initial screen uses a dark neutral background, light text, and a lime green 
 
 ## Rules
 
-Use semantic HTML, visible focus states, readable contrast, and responsive layouts starting at 320px wide. Prefer reusable tokens and component classes over one-off inline values. When the Figma design is supplied, record its colors, type scale, spacing, radii, shadows, breakpoints, and component states here before duplicating them across the page.
+The catalogue pages are expected to have their own visual language. Shared foundations may be reused, but each catalogue can define its own presentation, filters, cards, and detail layout. Exact tokens, typography, breakpoints, and component states will be extracted from the evolving Figma design later.
+
+Use semantic HTML, visible focus states, readable contrast, and responsive layouts. Do not treat the current visual notes as a final design specification.

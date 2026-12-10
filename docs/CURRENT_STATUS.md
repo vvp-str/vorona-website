@@ -9,17 +9,20 @@
 - npm dependencies installed and production build verified.
 - Local Git repository initialized and first commit pushed to GitHub.
 - Project instructions stored in `AGENTS.md`.
+- Project context documented in `docs/`.
 
 ## In Progress
 
-- Replacing the starter screen with the approved Figma design.
-- Defining the final page sections and content.
+- Preparing the first implementation milestone around the main page, wallpaper catalogue, and admin panel.
+- Formal technical requirements are not written yet.
 
 ## Blocked or Missing
 
-- Figma frame URL or exported design assets are not recorded in the repository yet.
-- No backend, database, forms endpoint, or deployment target is configured.
+- The Figma design is evolving.
+- Exact responsive breakpoints are not defined yet.
+- No backend, database, or deployment target is configured.
+- Product fields and catalogue counts are not finalized.
 
 ## Next Step
 
-Provide the start-screen Figma frame and implement it section by section while updating this file after each meaningful milestone.
+Prepare the technical specification for the first three areas, then implement the main page, wallpaper catalogue, and admin panel section by section.

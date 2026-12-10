@@ -1,20 +1,29 @@
 # Roadmap
 
-## Phase 1 — Foundation
+This roadmap is directional, not a technical specification. Priorities may change when the formal requirements are written.
 
-- Keep the React/Vite project buildable.
-- Transfer the approved Figma start screen.
-- Establish typography, colors, spacing, and responsive breakpoints.
+## Phase 1 — First Three Areas
 
-## Phase 2 — Public Website
+- Implement the main page foundation shown in Figma.
+- Implement the wallpaper catalogue.
+- Implement the schematic admin panel as a working product-card management area.
+- Add responsive layouts for all three areas.
 
-- Add the remaining page sections.
-- Add real content and optimized assets.
-- Implement navigation, forms, and required interactions.
+## Phase 2 — Catalogue Expansion
 
-## Phase 3 — Launch
+- Add additional catalogues, with exact names and count to be decided later.
+- Add catalogue-specific products, filters, fields, and visual styles.
+- Add detailed product pages.
 
-- Add automated checks where useful.
-- Configure production environment variables.
-- Choose hosting and deployment flow.
-- Verify accessibility, performance, and mobile layouts.
+## Phase 3 — Informational Pages
+
+- Add Contacts.
+- Add Our Masters.
+- Add Cooperation.
+- Add other informational pages as requirements become clear.
+
+## Phase 4 — Data and Launch
+
+- Select the database and backend approach.
+- Connect the admin panel to persistent product data.
+- Add validation, testing, performance checks, and deployment configuration.

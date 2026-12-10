@@ -1,20 +1,23 @@
 # Project Overview
 
-## Purpose
+## Context
 
-ВОРОНА is a business website. The current repository contains the initial responsive landing screen and the foundation for implementing the approved Figma design.
+This repository contains the website for the small business **Белая Ворона**. This document is project context, not a technical specification. Detailed requirements will be prepared later.
 
-## Technology
+## Current Product Direction
 
-- React for UI components.
-- TypeScript for typed application code.
-- Vite for local development and production builds.
-- CSS for the current design implementation.
+The first development milestone contains three main areas:
 
-## Scope
+1. **Главная** — the primary page, currently represented in Figma only in its main form with navigation, buttons, and a small banner.
+2. **Каталог обоев** — a product catalogue page with its own catalogue-specific presentation and filtering.
+3. **Админ-панель** — a schematic interface for creating and editing product cards.
 
-The project will contain the public website, responsive layouts, visual assets, and user-facing interactions required by the business. Backend services, authentication, payments, and a database are not implemented yet.
+The site must be fully functional, but these three areas have priority. Additional pages will be developed after the first milestone works reliably.
 
-## Working Principle
+## Future Direction
 
-Implement the site section by section from Figma, keep the interface responsive and accessible, and verify each meaningful change with a production build and a browser review.
+The project is expected to grow into a group of independent catalogues, such as paints, panels, carpets, and decorative plaster. Each catalogue will contain its own products, filters, fields, and visual style. Products will have detailed description pages. Informational pages such as Contacts, Our Masters, and Cooperation may be added later.
+
+## Product Data
+
+The long-term product is expected to use a large database containing hundreds of products. The exact data model and backend approach are not defined yet.

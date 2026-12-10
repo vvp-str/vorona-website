@@ -1,13 +1,21 @@
 # Architecture
 
-## Current Structure
+## Context, Not Specification
 
-`src/main.tsx` mounts the React application. `src/App.tsx` currently contains the initial page composition. `src/styles.css` contains global styles, responsive rules, and the current visual treatment. `public/` is reserved for files that must be served unchanged; reusable application assets belong in `src/assets/`.
+This is a high-level direction document. It records the intended shape of the product while the formal technical specification is still being prepared.
 
-## Direction
+## First Milestone
 
-As the page grows, extract sections into focused components under `src/components/` and keep page composition in `App.tsx` or route-level files. Keep data separate from presentation when a section becomes data-driven.
+The first milestone consists of three areas: the public home page, the wallpaper catalogue, and an admin panel for creating and editing product cards. They should be treated as separate features with clear boundaries.
 
-## Data Flow
+## Catalogue Model
 
-The current page is static. Future flows should pass data down through typed props and keep side effects at clear boundaries such as a page container, service module, or form hook.
+Future catalogues are expected to be independent domains. A catalogue may define its own product fields, filters, visual treatment, and product detail page. Shared infrastructure can be reused, but catalogue-specific rules should not be forced into one rigid universal layout.
+
+## Technical Direction
+
+The current client uses React, TypeScript, Vite, and CSS. Routing, API boundaries, authentication, persistence, and the final database architecture remain undecided. Do not infer those decisions from this context document.
+
+## Responsive Design
+
+Every page is expected to have an adapted layout. Exact breakpoints will be documented later by the owner.
