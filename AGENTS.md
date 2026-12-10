@@ -27,3 +27,17 @@ There is no Git history yet, so no established commit convention can be inferred
 ## Configuration and Assets
 
 Do not commit secrets. Store local values in `.env` and provide safe placeholders in `.env.example`. Keep optimized, licensed images in the project and document any external asset source.
+
+## Project Documentation
+
+The `docs/` directory is the shared source of project context across Codex chats. Read the relevant documents before making architectural, data, design, or planning changes. Keep them current when the implementation changes:
+
+- `docs/PROJECT.md` — purpose, scope, and product boundaries.
+- `docs/ARCHITECTURE.md` — application structure and data flow.
+- `docs/DATABASE.md` — data model and backend integration notes.
+- `docs/DESIGN_SYSTEM.md` — visual tokens and reusable UI patterns.
+- `docs/DECISIONS.md` — dated technical decisions and rationale.
+- `docs/ROADMAP.md` — planned work and priorities.
+- `docs/CURRENT_STATUS.md` — what is complete, in progress, blocked, and next.
+
+When completing a substantial task, update `CURRENT_STATUS.md` and the relevant document. Do not invent completed work; use `git status`, the source tree, and build results as evidence.
