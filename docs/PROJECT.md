@@ -1,23 +1,45 @@
-# Project Overview
+# О проекте
 
-## Context
+## Общая идея
 
-This repository contains the website for the small business **Белая Ворона**. This document is project context, not a technical specification. Detailed requirements will be prepared later.
+«Белая Ворона» — многостраничный сайт-каталог с большой архитектурой страниц. Сайт предназначен для демонстрации всех товаров бизнеса и не является интернет-магазином. Его задача — представить ассортимент, помочь найти нужный товар и показать подробную информацию о нём.
 
-## Current Product Direction
+## Будущая структура сайта
 
-The first development milestone contains three main areas:
+### Главная
 
-1. **Главная** — the primary page, currently represented in Figma only in its main form with navigation, buttons, and a small banner.
-2. **Каталог обоев** — a product catalogue page with its own catalogue-specific presentation and filtering.
-3. **Админ-панель** — a schematic interface for creating and editing product cards.
+Главная страница будет навигатором по сайту и будет содержать полезную информацию. Она направляет пользователя к нужному виду товаров с помощью навигационных кнопок, поиска и информационных блоков.
 
-The site must be fully functional, but these three areas have priority. Additional pages will be developed after the first milestone works reliably.
+### Страницы каталогов
 
-## Future Direction
+В будущем на сайте будет примерно 4–6 видов товаров. Для каждого вида предусмотрена отдельная страница каталога со своими товарами и собственной фильтрацией.
 
-The project is expected to grow into a group of independent catalogues, such as paints, panels, carpets, and decorative plaster. Each catalogue will contain its own products, filters, fields, and visual style. Products will have detailed description pages. Informational pages such as Contacts, Our Masters, and Cooperation may be added later.
+У всех страниц каталогов будет общий header: навигация по видам товаров, поиск, кнопка перехода на главную и burger-кнопка с разделами информационных страниц.
 
-## Product Data
+Каждый вид товара индивидуален: у него могут отличаться поля, фильтры, структура карточки и визуальное оформление. Все каталоги остаются частями одного сайта «Белая Ворона» и не являются отдельными сайтами или доменами.
 
-The long-term product is expected to use a large database containing hundreds of products. The exact data model and backend approach are not defined yet.
+### Подробная страница товара
+
+При нажатии на товар открывается страница его подробного описания. Её структура может отличаться для разных видов товаров из-за разных полей и характеристик.
+
+### Информационные страницы
+
+Позже будут добавлены информационные страницы, например «Контакты», «Наши мастера», «Сотрудничество» и другие полезные разделы.
+
+### Админ-панель
+
+Админ-панель — сложная часть проекта для создания и редактирования товаров каждой категории отдельно, с учётом особенностей соответствующего вида товара.
+
+## Первый этап разработки
+
+Разработка начинается с трёх основных страниц:
+
+1. Главная;
+2. Админ-панель;
+3. Каталог одного вида товара — обои.
+
+Цель первого этапа — полностью разработать и связать эти три страницы. При этом архитектура и база данных с самого начала должны быть гибкими, чтобы позже добавлять новые каталоги, товары, фильтры, подробные страницы и информационные разделы без переделки всей системы.
+
+## Статус документа
+
+Этот файл является вводным описанием проекта и общим контекстом для новых чатов. Он не является техническим заданием. Точные требования, поля товаров, фильтрация, брейкпоинты, API и детали реализации будут описаны отдельно позже.
