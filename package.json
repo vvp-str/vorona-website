@@ -4,18 +4,32 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "dev": "node --env-file=.env ./node_modules/@react-router/dev/bin.js dev",
+    "build": "tsc -b && react-router build",
+    "preview": "node --env-file=.env ./node_modules/@react-router/serve/bin.js ./build/server/index.js",
+    "db:migrate": "node --env-file=.env scripts/migrate.mjs",
+    "media:cleanup": "node --env-file=.env --import tsx scripts/cleanup-images.ts",
+    "test:wallpapers": "node --env-file=.env --import tsx scripts/test-wallpaper-collections.ts",
+    "test:access": "node --env-file=.env --import tsx scripts/test-staff-access.ts",
+    "test:admin-routes": "node --env-file=.env scripts/test-admin-routes.mjs",
+    "admin:set": "node --env-file=.env --import tsx scripts/set-admin.ts"
   },
   "dependencies": {
+    "@react-router/node": "^7.18.7",
+    "@react-router/serve": "^7.18.7",
+    "isbot": "^5",
+    "pg": "^8.23.1",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-router": "^7.18.7"
   },
   "devDependencies": {
+    "@react-router/dev": "^7.18.7",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^4.7.0",
+    "tsx": "^4.23.15",
     "typescript": "~5.8.3",
     "vite": "^6.3.5"
   }
