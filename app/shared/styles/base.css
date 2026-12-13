@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=swap');
+
+.placeholder-container {
+  box-sizing: border-box;
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+}
+
+.placeholder-container *,
+.placeholder-container *::before,
+.placeholder-container *::after {
+  box-sizing: inherit;
+}
+
+.placeholder-container :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

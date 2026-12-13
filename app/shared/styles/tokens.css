@@ -1,0 +1,18 @@
+:root {
+  --color-background: #f3f3f3;
+  --color-text: #1e1e1e;
+  --color-surface: #e5e5e0;
+  --color-text-muted: #999999;
+  --font-family-base: 'Inter', sans-serif;
+  --font-size-body-min: 12px;
+  --font-size-body-max: 14px;
+  --font-size-brand: 20px;
+  --space-1: 5px;
+  --space-2: 10px;
+  --space-3: 15px;
+  --space-4: 30px;
+  --space-5: 45px;
+  --space-6: 60px;
+  --container-public-max: 1200px;
+  --container-admin-max: 1400px;
+}

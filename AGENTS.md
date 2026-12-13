@@ -39,6 +39,7 @@ The `docs/` directory is the shared source of project context across Codex chats
 - `docs/ARCHITECTURE_INPUT.md` — confirmed owner requirements and open questions.
 - `docs/ARCHITECTURE.md` — application structure and data flow.
 - `docs/BACKEND.md` — implemented routes, payloads, access, files, and checks.
+- `docs/FRONTEND.md` — UI architecture, FSD boundaries, and screen workflow.
 - `docs/DATABASE.md` — data model and backend integration notes.
 - `docs/DESIGN_SYSTEM.md` — visual tokens and reusable UI patterns.
 - `docs/DECISIONS.md` — dated technical decisions and rationale.
