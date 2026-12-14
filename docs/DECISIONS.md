@@ -41,3 +41,10 @@ The owner chose one login and password for all administrators. A database index 
 **Date:** 2026-12-12
 
 Routes for login, sessions, wallpaper collection management, reference values, image upload, and image delivery connect the existing modules without a UI. Administrative reads require a session; writes check session and origin before parsing the body. Raw image requests and JSON have size limits. The admin interface and public catalog remain separate follow-up work.
+
+
+## 2026-12-14 — Группировка по области и экрану
+
+Декларации маршрутов вынесены в `app/routing/`, route-модули разделены на `public/` и `admin/`, внутри админки — по общим возможностям и видам товаров. UI обоев находится в `pages/admin/wallpapers/` с отдельными экранами действий, списка и редактора. Общий диспетчер по адресу страницы удалён, чтобы каждый новый вид получал собственную область вместо роста единого файла. Проверка сессии остаётся в каждом защищённом маршруте.
+
+Тесты отделены от эксплуатационных команд: `tests/integration/` и `scripts/` соответственно. Мигратор находится рядом с SQL в `database/tools/`, но SQL-история сохраняет общую последовательность: между предметными областями есть внешние ключи, а имена уже применённых миграций записаны в базе. Это реорганизация исходников, без изменения модели данных и публичных URL. Полная карта — в [STRUCTURE.md](./STRUCTURE.md).

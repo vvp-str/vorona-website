@@ -9,7 +9,6 @@ export type WallpaperGroupInput = {
   patternId: string
   materialId: string
   waterResistanceId: string
-  wallpaperTypeId: string
   products: { id?: string; article: string; imageMediaId: string }[]
   mainArticle: string
   interiorMediaIds: string[]
@@ -102,8 +101,9 @@ export async function updateCollection(id: string, input: WallpaperCollectionInp
         products.push({ id: productId!, article: item.article, imageMediaId: item.imageMediaId })
       }
       const main = products.find((product) => product.article === group.mainArticle)!
+      const wallpaperTypeId = await resolveWallpaperType(client, group.kind)
       const values = [id, group.kind, group.description ?? null, group.patternId, group.materialId,
-        group.waterResistanceId, group.wallpaperTypeId, main.id]
+        group.waterResistanceId, wallpaperTypeId, main.id]
       let groupId = group.id
       if (groupId) {
         await client.query(
@@ -120,11 +120,11 @@ export async function updateCollection(id: string, input: WallpaperCollectionInp
         )
         groupId = created.rows[0].id
       }
-      for (const product of products) {
+      for (const [position, product] of products.entries()) {
         await client.query(
-          `INSERT INTO wallpaper_products (product_id, group_id, image_media_id) VALUES ($1, $2, $3)
-           ON CONFLICT (product_id) DO UPDATE SET image_media_id = EXCLUDED.image_media_id`,
-          [product.id, groupId, product.imageMediaId]
+          `INSERT INTO wallpaper_products (product_id, group_id, image_media_id, position) VALUES ($1, $2, $3, $4)
+           ON CONFLICT (product_id) DO UPDATE SET image_media_id = EXCLUDED.image_media_id, position = EXCLUDED.position`,
+          [product.id, groupId, product.imageMediaId, position]
         )
       }
       for (const [position, mediaId] of group.interiorMediaIds.entries()) {
@@ -167,6 +167,15 @@ async function resolveManufacturer(client: PoolClient, input: WallpaperCollectio
   return result.rows[0].id
 }
 
+async function resolveWallpaperType(client: PoolClient, kind: WallpaperGroupInput['kind']) {
+  const result = await client.query<{ id: string }>(
+    "SELECT id FROM wallpaper_attribute_values WHERE kind = 'wallpaper_type' AND label = $1",
+    [kind === 'wallpaper' ? 'Обои' : 'Панно']
+  )
+  if (!result.rows[0]) throw new Error('Справочник типов обоев не заполнен')
+  return result.rows[0].id
+}
+
 export async function getCollection(id: string, pool: Pool = database()) {
   const collection = await pool.query(
     `SELECT c.id, c.name, c.manufacturer_id, c.cover_media_id, m.name AS manufacturer_name
@@ -186,7 +195,7 @@ export async function getCollection(id: string, pool: Pool = database()) {
     `SELECT wp.group_id, p.id, p.article, wp.image_media_id
      FROM wallpaper_products wp JOIN products p ON p.id = wp.product_id
      JOIN wallpaper_groups g ON g.id = wp.group_id
-     WHERE g.collection_id = $1 ORDER BY p.id`,
+     WHERE g.collection_id = $1 ORDER BY wp.position, p.id`,
     [id]
   )
   const images = await pool.query(
@@ -212,7 +221,7 @@ function validateCollection(input: WallpaperCollectionInput) {
   }
   for (const group of input.groups) {
     if (!group.products.length || !group.patternId || !group.materialId ||
-      !group.waterResistanceId || !group.wallpaperTypeId ||
+      !group.waterResistanceId ||
       group.products.some((product) => !product.article.trim() || !product.imageMediaId) ||
       group.products.filter((product) => product.article === group.mainArticle).length !== 1) {
       throw new Error('Заполните характеристики, артикулы и выберите главный артикул группы')
@@ -255,13 +264,13 @@ export async function createCollection(input: WallpaperCollectionInput, pool: Po
           (collection_id, kind, description, pattern_id, material_id, water_resistance_id, wallpaper_type_id, main_product_id)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
         [collectionId, group.kind, group.description ?? null, group.patternId, group.materialId,
-          group.waterResistanceId, group.wallpaperTypeId, main.id]
+          group.waterResistanceId, await resolveWallpaperType(client, group.kind), main.id]
       )
       const groupId: string = insertedGroup.rows[0].id
-      for (const product of products) {
+      for (const [position, product] of products.entries()) {
         await client.query(
-          'INSERT INTO wallpaper_products (product_id, group_id, image_media_id) VALUES ($1, $2, $3)',
-          [product.id, groupId, product.imageMediaId]
+          'INSERT INTO wallpaper_products (product_id, group_id, image_media_id, position) VALUES ($1, $2, $3, $4)',
+          [product.id, groupId, product.imageMediaId, position]
         )
       }
       for (const [position, mediaId] of group.interiorMediaIds.entries()) {

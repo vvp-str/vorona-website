@@ -19,7 +19,7 @@
 | `POST /admin/media` | Сырое тело PNG, JPEG или WebP; ответ содержит ID временного файла. |
 | `GET /admin/media/:id`, `GET /media/:id` | Просмотр временного файла сотрудником и публичная выдача привязанного изображения. |
 
-Создание и полная замена принимают JSON: `name`, `coverMediaId`, `manufacturerId` **или** `newManufacturerName`, массив `groups`. Каждая группа содержит `kind` (`wallpaper`/`panel`), `description`, `patternId`, `materialId`, `waterResistanceId`, `wallpaperTypeId`, `mainArticle`, `interiorMediaIds` и `products` с `article` и `imageMediaId`. При замене существующие `group.id` и `product.id` нужно сохранить в запросе. Идентификаторы из PostgreSQL передаются строками. Серверный модуль повторно проверяет правила независимо от клиента.
+Создание и полная замена принимают JSON: `name`, `coverMediaId`, `manufacturerId` **или** `newManufacturerName`, массив `groups`. Каждая группа содержит `kind` (`wallpaper`/`panel`), `description`, `patternId`, `materialId`, `waterResistanceId`, `mainArticle`, `interiorMediaIds` и `products` с `article` и `imageMediaId`. Сервер определяет тип «Обои» или «Панно» по `kind`. При замене существующие `group.id` и `product.id` нужно сохранить в запросе. Идентификаторы из PostgreSQL передаются строками. Серверный модуль повторно проверяет правила независимо от клиента.
 
 ## Защита и файлы
 
@@ -29,4 +29,4 @@
 
 ## Проверки и границы
 
-Запустить `npm run build`, затем `npm run test:wallpapers`, `npm run test:access`, `npm run test:admin-routes`. Первые две команды проверяют модули на временных таблицах; последняя вызывает собранные маршруты и проверяет отказ без входа и с неверным `Origin`. Полный успешный HTTP-сценарий с реальным аккаунтом и файлами ещё не проверен. Формы админ-панели, публичный каталог и поиск пока не созданы.
+Запустить `npm run build`, затем `npm run test:wallpapers`, `npm run test:access`, `npm run test:admin-routes` и `npm run test:admin-flow`. Последняя команда проверяет успешный сценарий через собранные маршруты с отдельной временной схемой и тестовой учётной записью, не меняя рабочие коллекции или аккаунт. В браузере проверены переходы и редактор при 1280 и 1440 px с тестовыми ответами загрузки; полный сценарий с реальными файлами остаётся проверкой перед публикацией. Итог админки — в [ADMIN.md](./ADMIN.md). Публичный каталог и поиск пока не созданы.

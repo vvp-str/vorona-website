@@ -4,6 +4,7 @@ build/
 .react-router/
 .npm-cache/
 .local-media/
+.dev-server*.log
 .env
 .env.*
 !.env.example

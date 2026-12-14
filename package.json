@@ -7,12 +7,13 @@
     "dev": "node --env-file=.env ./node_modules/@react-router/dev/bin.js dev",
     "build": "tsc -b && react-router build",
     "preview": "node --env-file=.env ./node_modules/@react-router/serve/bin.js ./build/server/index.js",
-    "db:migrate": "node --env-file=.env scripts/migrate.mjs",
-    "media:cleanup": "node --env-file=.env --import tsx scripts/cleanup-images.ts",
-    "test:wallpapers": "node --env-file=.env --import tsx scripts/test-wallpaper-collections.ts",
-    "test:access": "node --env-file=.env --import tsx scripts/test-staff-access.ts",
-    "test:admin-routes": "node --env-file=.env scripts/test-admin-routes.mjs",
-    "admin:set": "node --env-file=.env --import tsx scripts/set-admin.ts"
+    "db:migrate": "node --env-file=.env database/tools/migrate.mjs",
+    "media:cleanup": "node --env-file=.env --import tsx scripts/media/cleanup-images.ts",
+    "test:wallpapers": "node --env-file=.env --import tsx tests/integration/wallpapers/collections.ts",
+    "test:access": "node --env-file=.env --import tsx tests/integration/access/staff.ts",
+    "test:admin-routes": "node --env-file=.env tests/integration/admin/routes.mjs",
+    "test:admin-flow": "node --env-file=.env --import tsx tests/integration/admin/flow.ts",
+    "admin:set": "node --env-file=.env --import tsx scripts/access/set-admin.ts"
   },
   "dependencies": {
     "@react-router/node": "^7.18.7",

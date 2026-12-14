@@ -1,27 +1,5 @@
-import { index, route, type RouteConfig } from '@react-router/dev/routes'
+import type { RouteConfig } from '@react-router/dev/routes'
+import { publicRoutes } from './routing/public'
+import { adminRoutes } from './routing/admin'
 
-export default [
-  index('routes/home.tsx'),
-  route('catalog/wallpapers', 'routes/wallpaper-catalog.tsx'),
-  route('catalog/wallpapers/:id', 'routes/wallpaper-product.tsx'),
-  route('contacts', 'routes/information.tsx', { id: 'contacts' }),
-  route('masters', 'routes/information.tsx', { id: 'masters' }),
-  route('cooperation', 'routes/information.tsx', { id: 'cooperation' }),
-  route('works', 'routes/information.tsx', { id: 'works' }),
-  route('admin', 'routes/admin-screen.tsx'),
-  route('admin/wallpapers', 'routes/admin-screen.tsx', { id: 'admin-wallpapers-screen' }),
-  route('admin/wallpapers/new', 'routes/admin-screen.tsx', { id: 'admin-wallpapers-new-screen' }),
-  route('admin/wallpapers/list', 'routes/admin-screen.tsx', { id: 'admin-wallpapers-list-screen' }),
-  route('admin/wallpapers/edit/:id', 'routes/admin-screen.tsx', { id: 'admin-wallpapers-edit-screen' }),
-  route('admin/types/:type', 'routes/admin-screen.tsx', { id: 'admin-future-type-screen' }),
-  route('admin/sign-in', 'routes/admin-sign-in.tsx'),
-  route('admin/login', 'routes/admin.login.ts'),
-  route('admin/logout', 'routes/admin.logout.ts'),
-  route('admin/session', 'routes/admin.session.ts'),
-  route('admin/wallpapers/reference', 'routes/admin.wallpapers.reference.ts'),
-  route('admin/wallpapers/collections', 'routes/admin.wallpapers.collections.ts'),
-  route('admin/wallpapers/collections/:id', 'routes/admin.wallpapers.collection.ts'),
-  route('admin/media', 'routes/admin.media.ts'),
-  route('admin/media/:id', 'routes/admin.media-image.ts'),
-  route('media/:id', 'routes/media-image.ts'),
-] satisfies RouteConfig
+export default [...publicRoutes, ...adminRoutes] satisfies RouteConfig
