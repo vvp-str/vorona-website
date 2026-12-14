@@ -1,8 +1,8 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
-import './pages/home/home.css'
 import './shared/styles/tokens.css'
 import './shared/styles/base.css'
 import './shared/styles/layout.css'
+import './shared/styles/public.css'
 
 export default function Root() {
   return (

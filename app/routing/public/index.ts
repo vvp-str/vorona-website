@@ -1,9 +1,12 @@
 import { index, route } from '@react-router/dev/routes'
+import { wallpaperPublicRoutes } from './wallpapers'
+import { searchRoutes } from './search'
 
 export const publicRoutes = [
   index('routes/public/home.tsx'),
-  route('catalog/wallpapers', 'routes/public/wallpapers/catalog.tsx'),
-  route('catalog/wallpapers/:id', 'routes/public/wallpapers/product.tsx'),
+  ...wallpaperPublicRoutes,
+  route('catalog/:type', 'routes/public/catalog-unavailable.tsx'),
+  ...searchRoutes,
   route('contacts', 'routes/public/information.tsx', { id: 'contacts' }),
   route('masters', 'routes/public/information.tsx', { id: 'masters' }),
   route('cooperation', 'routes/public/information.tsx', { id: 'cooperation' }),

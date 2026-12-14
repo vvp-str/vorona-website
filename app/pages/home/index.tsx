@@ -1,33 +1,22 @@
-function App() {
+import { Link } from 'react-router'
+import Brand from '../../shared/ui/brand'
+import ProductSearch from '../../features/product-search'
+import { informationLinks, productLinks } from '../../shared/config/site'
+import './home.css'
+
+export default function HomePage() {
   return (
-    <main className="page-shell">
-      <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="ВОРОНА — главная">
-          ВОРОНА<span className="wordmark-dot">.</span>
-        </a>
-        <span className="header-note">Стартовый экран</span>
-      </header>
-
-      <section className="hero" id="home" aria-labelledby="hero-title">
-        <p className="eyebrow"><span /> Новый проект</p>
-        <h1 id="hero-title">Здесь начинается<br />сайт <span>ВОРОНА</span></h1>
-        <p className="hero-copy">
-          Основа уже готова. Следующий шаг — перенести сюда твой стартовый экран из Figma.
-        </p>
-        <a className="hero-link" href="mailto:hello@example.com">
-          Связаться <span aria-hidden="true">↗</span>
-        </a>
-        <div className="hero-orbit orbit-one" aria-hidden="true" />
-        <div className="hero-orbit orbit-two" aria-hidden="true" />
-        <div className="hero-mark" aria-hidden="true">В</div>
-      </section>
-
-      <footer className="site-footer">
-        <span>ВОРОНА © {new Date().getFullYear()}</span>
-        <span>Сайт в разработке</span>
-      </footer>
+    <main className="public-page home-page">
+      <h1 className="sr-only">Белая Ворона — материалы для интерьера и экстерьера</h1>
+      <div className="public-container">
+        <header className="home-introduction">
+          <div className="home-brand"><Brand /><p>Материалы и товары для интерьера и экстерьера</p></div>
+          <p className="home-welcome">Добро пожаловать в наш салон-магазин интерьерных решений! У нас вы найдёте всё для создания стильного и уютного пространства: обои, краски, декоративные покрытия, штукатурки, плинтусы, карнизы и многое другое. Мы поможем подобрать материалы, которые гармонично дополнят ваш интерьер и воплотят ваши идеи в жизнь.</p>
+        </header>
+        <section className="home-search" aria-label="Поиск и информация"><ProductSearch /><nav className="home-information" aria-label="Информация">{informationLinks.map((item) => <Link key={item.href} to={item.href}>{item.label}</Link>)}</nav></section>
+        <nav className="home-categories" aria-label="Каталоги товаров">{productLinks.map((item) => <Link className={`home-category home-category--${item.code}`} key={item.code} to={item.href}><img src={item.image} alt="" /><span>{item.label}</span></Link>)}</nav>
+        <div className="home-banner"><img src="/images/home/banner.png" alt="Интерьер с декоративными обоями и настольной лампой" /></div>
+      </div>
     </main>
   )
 }
-
-export default App

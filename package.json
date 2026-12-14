@@ -10,6 +10,8 @@
     "db:migrate": "node --env-file=.env database/tools/migrate.mjs",
     "media:cleanup": "node --env-file=.env --import tsx scripts/media/cleanup-images.ts",
     "test:wallpapers": "node --env-file=.env --import tsx tests/integration/wallpapers/collections.ts",
+    "test:catalog": "node --env-file=.env --import tsx tests/integration/wallpapers/catalog.ts",
+    "test:search": "node --env-file=.env --import tsx tests/integration/search/search.ts",
     "test:access": "node --env-file=.env --import tsx tests/integration/access/staff.ts",
     "test:admin-routes": "node --env-file=.env tests/integration/admin/routes.mjs",
     "test:admin-flow": "node --env-file=.env --import tsx tests/integration/admin/flow.ts",

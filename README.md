@@ -27,6 +27,6 @@
 
 ## Проверки
 
-`npm run build` проверяет типы и собирает приложение. После сборки доступны `npm run test:wallpapers`, `npm run test:access`, `npm run test:admin-routes` и `npm run test:admin-flow`. Интеграционным проверкам нужен локальный PostgreSQL; они используют временные таблицы или отдельную временную схему.
+`npm run build` проверяет типы и собирает приложение. После сборки доступны `npm run test:wallpapers`, `npm run test:access`, `npm run test:admin-routes`, `npm run test:admin-flow`, `npm run test:catalog` и `npm run test:search`. Интеграционным проверкам нужен локальный PostgreSQL; они используют временные таблицы или отдельную временную схему. Контракты публичных данных — в [docs/CATALOG.md](docs/CATALOG.md) и [docs/SEARCH.md](docs/SEARCH.md).
 
 Не сохранять `.env` и загруженные файлы в Git. Общие команды запускаются из корня репозитория.

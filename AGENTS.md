@@ -11,6 +11,8 @@ This repository contains the Vorona business website, built with React, TypeScri
 - `npm run preview` serves the production build locally.
 - `npm run db:migrate` applies pending PostgreSQL migrations from `.env`.
 - `npm run test:wallpapers`, `npm run test:access`, `npm run test:admin-routes`, and `npm run test:admin-flow` check server behavior. Build before route and flow tests, which import `build/server/index.js`.
+- `npm run test:catalog` checks public wallpaper queries and built HTTP routes in an isolated database schema; build first.
+- `npm run test:search` checks exact articles, text matching, provider extension, and built search routes; build first.
 - `npm run media:cleanup` removes expired uploads and queued files.
 
 Run these commands from the repository root. The lockfile records exact dependency versions; keep it committed when dependencies change.
@@ -44,6 +46,8 @@ The `docs/` directory is the shared source of project context across Codex chats
 - `docs/FRONTEND.md` — UI architecture, FSD boundaries, and screen workflow.
 - `docs/STRUCTURE.md` — current folder map and placement rules for new product types.
 - `docs/ADMIN.md` — completed wallpaper administration workflow and handoff notes.
+- `docs/CATALOG.md` — public wallpaper query contract, pagination, filters, and checks.
+- `docs/SEARCH.md` — shared search, per-type providers, matching policy, and HTTP contracts.
 - `docs/DATABASE.md` — data model and backend integration notes.
 - `docs/DESIGN_SYSTEM.md` — visual tokens and reusable UI patterns.
 - `docs/DECISIONS.md` — dated technical decisions and rationale.
