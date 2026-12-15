@@ -26,6 +26,10 @@
   --motion-panel: 480ms;
   --motion-expand: 360ms;
   --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --catalog-filter-top: 214px;
+  --floating-button-width: 50px;
+  --floating-button-height: 46px;
+  --floating-bottom: 15px;
 }
 
 @media (prefers-reduced-motion: reduce) {

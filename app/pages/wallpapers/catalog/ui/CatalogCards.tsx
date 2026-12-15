@@ -5,7 +5,7 @@ import DesignIcon from '../../../../shared/ui/design-icon'
 export default function CatalogCards({ catalog }: { catalog: CatalogResult }) {
   return <div className="catalog-grid">{catalog.view === 'articles' ? catalog.items.map((group) => (
     <article className="catalog-card" key={group.id}>
-      <Link to={group.mainProduct.href} className="catalog-card__image" aria-label={`Открыть артикул ${group.mainProduct.article}`}><img src={group.mainProduct.image.url} alt={`${group.collection.manufacturer.label} — ${group.mainProduct.article}`} loading="lazy" /></Link>
+      <Link to={group.mainProduct.href} className="catalog-card__image catalog-card__image--article" aria-label={`Открыть артикул ${group.mainProduct.article}`}><img src={group.mainProduct.image.url} alt={`${group.collection.manufacturer.label} — ${group.mainProduct.article}`} loading="lazy" /></Link>
       <p className="catalog-card__kind">{group.attributes.wallpaperType.label}</p>
       <p className="catalog-card__manufacturer">{group.collection.manufacturer.label}</p>
       <div className="catalog-card__variants" aria-label="Варианты рисунка">

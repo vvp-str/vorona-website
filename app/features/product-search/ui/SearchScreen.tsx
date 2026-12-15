@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { Link, useNavigate } from 'react-router'
 import type { SearchResolution } from '../../../modules/search/types'
 import ProductSearch from '..'
-import DesignIcon from '../../../shared/ui/design-icon'
+import FloatingNavigation from '../../../shared/ui/floating-navigation'
 import { readRecentSearches, recentSearchesKey, searchShortcuts } from '../model'
 import './search-screen.css'
 
@@ -70,6 +70,6 @@ export default function SearchScreen({ open, onClose }: { open: boolean; onClose
         <picture><source media="(max-width: 599px)" srcSet={`/images/search/${item.mobileImage}.png`} /><img src={`/images/search/${item.image}.png`} alt="" /></picture><span>{item.label}</span>
       </Link>)}</div>
     </section>}
-    <nav className="search-screen__floating" aria-label="Быстрая навигация поиска"><Link to="/" aria-label="На главную" onClick={onClose}><DesignIcon name="home" /></Link><button type="button" className="icon-button" aria-label="Закрыть поиск" onClick={onClose}><DesignIcon name="search" /></button></nav>
+    <FloatingNavigation searchOpen onSearch={onClose} onHome={onClose} />
   </section>
 }

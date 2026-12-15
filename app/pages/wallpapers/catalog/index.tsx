@@ -4,7 +4,7 @@ import SiteHeader from '../../../widgets/site-header'
 import SiteDialog from '../../../shared/ui/dialog'
 import Brand from '../../../shared/ui/brand'
 import type { CatalogFilters } from '../../../modules/wallpapers/catalog/types'
-import { filterFields, filtersEqual, removeFilters, type CatalogPageData } from './model'
+import { filterFields, removeFilters, type CatalogPageData } from './model'
 import FilterPanel from './ui/FilterPanel'
 import CatalogCards from './ui/CatalogCards'
 import './styles.css'
@@ -35,25 +35,36 @@ export default function WallpaperCatalog() {
     else next.delete('view')
     setParams(next, { preventScrollReset: true })
   }
-  function apply() {
+  function writeFilters(filters: CatalogFilters) {
     const next = removeFilters(new URLSearchParams(params))
-    filterFields.forEach(({ key }) => draft[key].forEach((id) => next.append(key, id)))
+    filterFields.forEach(({ key }) => filters[key].forEach((id) => next.append(key, id)))
     setParams(next, { preventScrollReset: true })
+  }
+  function changeFilters(filters: CatalogFilters) {
+    setDraft(filters)
+    if (wide) writeFilters(filters)
+  }
+  function apply() {
+    writeFilters(draft)
     if (!wide) setFiltersOpen(false)
   }
-  function reset() { setParams(removeFilters(new URLSearchParams(params)), { preventScrollReset: true }) }
+  function reset() {
+    setDraft({ pattern: [], material: [], manufacturer: [], waterResistance: [], wallpaperType: [] })
+    setParams(removeFilters(new URLSearchParams(params)), { preventScrollReset: true })
+  }
   function page(number: number) {
     const next = new URLSearchParams(params)
     next.set('page', String(number))
     setParams(next)
   }
   const active = filterCount > 0
-  const panel = <FilterPanel view={catalog.view} filters={draft} reference={reference} dirty={!filtersEqual(draft, catalog.query.filters)} active={active} pending={pending} onView={changeView} onChange={setDraft} onApply={apply} onReset={reset} showActions={wide} />
+  const selected = filterFields.some(({ key }) => draft[key].length > 0)
+  const panel = <FilterPanel view={catalog.view} filters={draft} reference={reference} active={selected || active} onView={changeView} onChange={changeFilters} onReset={reset} showActions={wide} />
   return <main className={`public-page catalog-page${filtersOpen && wide ? ' catalog-page--filters-open' : ''}`}>
     <h1 className="sr-only">Каталог обоев</h1>
     <SiteHeader filtersOpen={filtersOpen} filterCount={filterCount} onFilters={() => filtersOpen ? closeFilters() : setFiltersOpen(true)} search={catalog.query.search.text} />
     <div className="public-container catalog-content">
-      <nav className="catalog-breadcrumbs" aria-label="Хлебные крошки"><Link to="/">Главная</Link><span> - </span><Link to="/catalog/wallpapers">Обои</Link>{catalog.collection && <><span> - </span><span>{catalog.collection.name}</span></>}</nav>
+      <nav className="catalog-breadcrumbs" aria-label="Хлебные крошки"><Link to="/">Главная</Link><span className="catalog-breadcrumbs__separator" aria-hidden="true">—</span><Link to="/catalog/wallpapers">Обои</Link>{catalog.collection && <><span className="catalog-breadcrumbs__separator" aria-hidden="true">—</span><span>{catalog.collection.name}</span></>}</nav>
       <div className="catalog-layout">
         {wide && <aside className="catalog-sidebar" aria-hidden={!filtersOpen} inert={!filtersOpen}><div className="catalog-sidebar__inner">{panel}</div></aside>}
         <section className="catalog-results" aria-label="Товары каталога" aria-busy={pending}>
@@ -64,7 +75,7 @@ export default function WallpaperCatalog() {
       </div>
     </div>
     <SiteDialog open={filtersOpen && !wide} title="Фильтры" onClose={closeFilters} className="site-dialog--filters"
-      headingAction={active && <button type="button" disabled={pending} onClick={reset}>Сбросить</button>}
+      headingAction={<button type="button" disabled={!selected && !active} onClick={reset}>Сбросить</button>}
       footer={<button className="public-button" type="button" disabled={pending} onClick={apply}>Показать</button>}>{panel}</SiteDialog>
   </main>
 }
