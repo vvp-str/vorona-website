@@ -139,6 +139,20 @@ export default function CollectionForm() {
     }
   }
 
+  async function removeCollection() {
+    if (!id || !window.confirm(`Удалить коллекцию «${name}» и все её товары?`)) return
+    setSaving(true)
+    try {
+      const response = await fetch(`/admin/wallpapers/collections/${id}`, { method: 'DELETE' })
+      if (!response.ok) throw new Error('Не удалось удалить коллекцию.')
+      savedNavigation.current = true
+      window.location.assign('/admin/wallpapers')
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Не удалось удалить коллекцию.')
+      setSaving(false)
+    }
+  }
+
   if (!reference || !ready) return (
     <main className="admin-shell"><div className="admin-shell__content">
       <Link to={id ? '/admin/wallpapers/list' : '/admin/wallpapers'}>← Назад</Link>
@@ -153,6 +167,7 @@ export default function CollectionForm() {
         <div><span className="collection-eyebrow">АДМИН-ПАНЕЛЬ / ОБОИ</span><h1>{id ? 'Редактирование коллекции' : 'Новая коллекция'}</h1><p>Обои и панно · Управление коллекцией</p></div>
         <span className="collection-status">{dirty ? 'Есть изменения' : id ? 'Все изменения сохранены' : 'Не сохранено'}</span>
       </header>
+      {id && <button type="button" disabled={saving} onClick={removeCollection}>Удалить коллекцию</button>}
       <form className="collection-form" onSubmit={save} noValidate onChange={() => { setDirty(true); setNotice('') }}>
         <section className="collection-overview">
           <div className="collection-overview__grid">

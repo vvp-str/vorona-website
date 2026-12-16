@@ -23,6 +23,8 @@ Preserve the folder boundaries in `docs/STRUCTURE.md` for every change. Put each
 
 Use TypeScript and React function components. Keep components in PascalCase (`ContactForm.tsx`), hooks in `useX` camelCase, and CSS classes in kebab-case. Use two spaces for indentation and single quotes in TypeScript. Keep database and filesystem access in `.server.ts` modules. Check staff access before reading administrative data; verify the request origin and session before reading a write request body. Keep wallpaper validation in its module and do not impose its data model on future product types.
 
+For every future catalog, use the shared image preparation and responsive delivery approach, and provide appropriate loading placeholders and error states. Follow `docs/FRONTEND.md` and `docs/DESIGN_SYSTEM.md`; adapt presentation to each product type and preserve originals.
+
 ## Testing and Visual Checks
 
 Server tests are Node scripts in `tests/integration/`, grouped into `access/`, `admin/`, and `wallpapers/`; module checks use temporary PostgreSQL tables. Run relevant tests and `npm run build` after server changes. For UI changes, inspect applicable desktop and mobile widths against `docs/design-references/`. Keep migration filenames and chronological order stable; applied migrations must not be renamed or rewritten.

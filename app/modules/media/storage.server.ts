@@ -3,6 +3,7 @@ import { mkdir, unlink, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { Pool, PoolClient } from 'pg'
 import { database } from '../../infrastructure/database.server'
+import { imageVariant, imageWidths, removeImageVariants } from './variants.server'
 
 const maxImageBytes = 10 * 1024 * 1024
 
@@ -49,6 +50,13 @@ export async function stageImage(
     if (!entry.rowCount) throw new Error('Срок загрузки истёк')
     await mkdir(directory, { recursive: true })
     await writeFile(storedPath(key, directory), bytes, { flag: 'wx' })
+    for (const width of imageWidths) {
+      try {
+        await imageVariant(directory, key, width)
+      } catch {
+        break
+      }
+    }
     await client.query('UPDATE managed_media SET ready = true WHERE media_id = $1', [id])
     await client.query('COMMIT')
     return { id, mimeType }
@@ -113,6 +121,7 @@ export async function cleanupImages(pool: Pool = database(), directory = process
     let failed = 0
     for (const { storage_key: key } of queued.rows) {
       try {
+        await removeImageVariants(directory, key)
         await unlink(storedPath(key, directory))
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {

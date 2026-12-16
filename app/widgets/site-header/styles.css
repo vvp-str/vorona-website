@@ -18,17 +18,18 @@
 }
 @media (max-width: 1199px) {
   .catalog-header { padding-block: 26px 10px; }
-  .catalog-page { padding-top: 100px; }
-  .catalog-header__top { height: 24px; justify-content: space-between; }
-  .catalog-header__brand { display: block; }
+  .catalog-page { padding-top: 120px; }
+  .catalog-header__top { height: 34px; justify-content: space-between; }
+  .catalog-header__brand { display: block; width: min(220px, calc(100% - 45px)); }
+  .catalog-header__brand img { display: block; width: 100%; height: auto; }
   .catalog-header__search, .catalog-header__home { display: none; }
   .catalog-header__menu { width: 24px; height: 24px; background: transparent; border: 0; color: var(--color-text); }
-  .catalog-header__navigation { margin-top: 14px; height: 22px; }
+  .catalog-header__navigation { margin-top: 19px; height: 22px; }
   .catalog-header__navigation nav { display: none; }
   .catalog-header__filters { width: 42px; height: 22px; }
   .catalog-header__filters .catalog-filter-count { top: 4px; }
 }
 @media (max-width: 599px) {
   .catalog-header { padding-top: 16px; }
-  .catalog-page { padding-top: 90px; }
+  .catalog-page { padding-top: 110px; }
 }

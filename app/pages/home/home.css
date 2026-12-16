@@ -1,6 +1,7 @@
 .home-introduction { display: flex; justify-content: space-between; gap: calc(60 * var(--u)); align-items: flex-end; padding-top: calc(60 * var(--u)); }
 .home-brand { flex-shrink: 0; }
-.home-brand .brand { display: flex; }
+.home-brand__logo { display: block; width: 220px; max-width: 100%; }
+.home-brand__logo img { display: block; width: 100%; height: auto; }
 .home-brand p { margin-top: calc(5 * var(--u)); letter-spacing: .05em; font-size: calc(12 * var(--u)); line-height: calc(14 * var(--u)); }
 .home-welcome { width: calc(588 * var(--u)); max-width: 50%; text-align: right; letter-spacing: .05em; line-height: calc(13.5 * var(--u)); }
 .home-search { width: calc(715 * var(--u)); max-width: 90%; margin: calc(60 * var(--u)) auto 0; }
@@ -18,7 +19,7 @@
 @media (min-width: 600px) and (max-width: 1199px) {
   .home-introduction { justify-content: center; text-align: center; padding-top: calc(60 * var(--u)); }
   .home-welcome { display: none; }
-  .home-brand .brand { justify-content: center; }
+  .home-brand__logo { margin-inline: auto; }
   .home-search { margin-top: calc(55 * var(--u)); }
   .home-category img { height: calc(214 * var(--u)); }
   .home-category { gap: calc(16 * var(--u)); }

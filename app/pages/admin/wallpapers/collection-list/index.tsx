@@ -21,33 +21,20 @@ export default function CollectionList() {
     return () => controller.abort()
   }, [navigate])
 
-  async function removeCollection(collection: Collection) {
-    if (!window.confirm(`Удалить коллекцию «${collection.name}» и все её товары?`)) return
-    try {
-      const response = await fetch(`/admin/wallpapers/collections/${collection.id}`, { method: 'DELETE' })
-      if (!response.ok) throw new Error('delete failed')
-      setCollections((previous) => previous?.filter((item) => item.id !== collection.id) ?? null)
-    } catch {
-      setListError('Не удалось удалить коллекцию.')
-    }
-  }
-
-
   return (
     <main className="admin-shell"><div className="admin-shell__content">
-      <Link to="/admin/wallpapers">← Назад</Link><h1>Коллекции обоев</h1>
+      <div className="admin-header admin-header--brand"><Link to="/" aria-label="Белая Ворона — главная"><img src="/images/brand-catalog.png" alt="" /></Link><Link to="/admin">Назад</Link></div><h1>Товарный вид: Обои</h1>
         <section>
           {listError && <p role="alert" className="admin-error">{listError}</p>}
           {!collections && !listError && <p>Загрузка…</p>}
-          {collections?.length === 0 && <p>Коллекций пока нет. <Link to="/admin/wallpapers/new">Создать коллекцию</Link></p>}
           <div className="admin-collections">
+            <Link className="admin-collection-create" to="/admin/wallpapers/new" aria-label="Создать коллекцию">+</Link>
             {collections?.map((collection) => (
               <article className="admin-collection" key={collection.id}>
                 <Link to={`/admin/wallpapers/edit/${collection.id}`}>
                   <img src={`/admin/media/${collection.cover_media_id}`} alt="" />
                   <strong>{collection.name}</strong><span>{collection.manufacturer_name}</span>
                 </Link>
-                <button type="button" onClick={() => removeCollection(collection)}>Удалить</button>
               </article>
             ))}
           </div>
