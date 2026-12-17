@@ -108,6 +108,9 @@ try {
   await assert.rejects(() => list('collection=9223372036854775807'), (error: unknown) => error instanceof Response && error.status === 404)
 
   const reference = await readCatalogReference(pool)
+  const collectionReference = await readCatalogReference(pool, firstId)
+  assert.deepEqual(collectionReference.filters.manufacturer.map((item) => item.id), [manufacturers.rows[0].id])
+  assert.deepEqual(new Set(collectionReference.filters.pattern.map((item) => item.id)), new Set([firstGroup.patternId, panelGroup.patternId]))
   assert.equal(reference.filters.manufacturer.length, 2)
   assert.equal(reference.filters.pattern.length, 2)
   assert.equal(reference.filters.wallpaperType.length, 2)

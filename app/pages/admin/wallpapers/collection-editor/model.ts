@@ -46,7 +46,7 @@ export function editableGroups(collection: SavedCollection): Group[] {
     return {
       id: group.id, key: crypto.randomUUID(), kind: group.kind, description: group.description ?? '',
       patternId: group.pattern_id, materialId: group.material_id, waterResistanceId: group.water_resistance_id,
-      products, mainKey: products.find((item) => item.id === group.main_product_id)?.key ?? '',
+      products: [...products, newProduct()], mainKey: products.find((item) => item.id === group.main_product_id)?.key ?? '',
       interiorMediaIds: group.interiorImages.map((item) => item.media_id),
     }
   })

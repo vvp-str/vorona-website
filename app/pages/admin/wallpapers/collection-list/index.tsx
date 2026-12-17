@@ -32,7 +32,7 @@ export default function CollectionList() {
             {collections?.map((collection) => (
               <article className="admin-collection" key={collection.id}>
                 <Link to={`/admin/wallpapers/edit/${collection.id}`}>
-                  <img src={`/admin/media/${collection.cover_media_id}`} alt="" />
+                  <span className="admin-collection__image"><img src={`/admin/media/${collection.cover_media_id}`} alt="" /></span>
                   <strong>{collection.name}</strong><span>{collection.manufacturer_name}</span>
                 </Link>
               </article>

@@ -23,6 +23,7 @@ export type CatalogCollection = {
   id: string
   name: string
   cover: CatalogImage
+  kinds: ('wallpaper' | 'panel')[]
   manufacturer: CatalogOption
   href: string
 }

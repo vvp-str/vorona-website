@@ -119,3 +119,15 @@ export async function readCatalog(query: CatalogQuery, pool: Pool = database()):
     items: items.map((item) => collectionLink(item, query)), collection: null,
   }
 }
+
+// Banner uses products from the whole collection, independently of pagination and filters.
+export async function readCollectionBanner(collectionId: string, pool: Pool = database()) {
+  const result = await pool.query<{ id: string; article: string; image: { id: string; url: string }; href: string }>(
+    `SELECT p.id::text, p.article, jsonb_build_object('id', wp.image_media_id::text, 'url', '/media/' || wp.image_media_id) AS image,
+      '/catalog/wallpapers/' || p.id AS href
+     FROM wallpaper_groups g JOIN wallpaper_products wp ON wp.group_id = g.id
+     JOIN products p ON p.id = wp.product_id
+     WHERE g.collection_id = $1::bigint ORDER BY g.id DESC, wp.position, p.id LIMIT 40`, [collectionId]
+  )
+  return result.rows
+}

@@ -26,10 +26,21 @@
   --motion-panel: 480ms;
   --motion-expand: 360ms;
   --motion-ease: cubic-bezier(.22, 1, .36, 1);
-  --catalog-filter-top: 214px;
+  --catalog-filter-top: 150px;
   --floating-button-width: 50px;
   --floating-button-height: 46px;
   --floating-bottom: 15px;
+}
+
+
+:root[data-theme='light'] {
+  --color-background: #ffffff;
+  --color-text: #1e1e1e;
+  --color-surface: #e5e5e0;
+  --color-text-muted: #999999;
+  --color-border: #d3d3cc;
+  --color-divider: #c9c9c0;
+  --color-backdrop: rgb(11 11 11 / 65%);
 }
 
 @media (prefers-reduced-motion: reduce) {

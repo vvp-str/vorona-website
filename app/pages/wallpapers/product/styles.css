@@ -1,5 +1,5 @@
 .product-content { padding-top: 26px; padding-bottom: 90px; }
-.product-breadcrumbs { color: var(--color-text-muted); margin-bottom: 30px; }
+.product-breadcrumbs { color: var(--color-text-muted); margin-bottom: 30px; text-align: right; }
 .product-layout { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: clamp(30px, 4vw, 60px); }
 .product-page { font-weight: 600; }
 .product-gallery__row { display: flex; gap: 15px; }

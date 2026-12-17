@@ -21,6 +21,8 @@
   .site-dialog--filters { position: fixed; inset: auto 0 0; width: 100%; height: max(506px, 58dvh); max-height: 90dvh; margin: 0; border-radius: 30px 30px 0 0; transform: translateY(100%); overflow: hidden; }
   .site-dialog--filters[open] { display: flex; flex-direction: column; }
   .site-dialog--filters[data-state="open"] { transform: translateY(0); }
+  .site-dialog--filters .site-dialog__footer { box-shadow: 0 -3px 12px rgb(0 0 0 / 10%); }
+  .site-dialog--filters .site-dialog__footer .public-button { background: var(--color-surface); color: #1e1e1e; border: 0; font-size: 14px; font-weight: 600; }
   .site-dialog--filters .site-dialog__heading { min-height: 90px; border-bottom: 0; }
   .site-dialog--filters .site-dialog__heading { flex-shrink: 0; }
   .site-dialog--filters .site-dialog__heading h2 { transform: translateY(-10px); }

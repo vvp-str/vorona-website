@@ -2,7 +2,7 @@ import type { Pool } from 'pg'
 import { database } from '../../../infrastructure/database.server'
 import type { CatalogReference } from './types'
 
-export async function readCatalogReference(pool: Pool = database()): Promise<CatalogReference> {
+export async function readCatalogReference(pool: Pool = database(), collectionId: string | null = null): Promise<CatalogReference> {
   const result = await pool.query<{
     field: keyof CatalogReference['filters']; id: string; label: string
   }>(
@@ -13,11 +13,13 @@ export async function readCatalogReference(pool: Pool = database()): Promise<Cat
        ('waterResistance', g.water_resistance_id), ('wallpaperType', g.wallpaper_type_id)
      ) AS used(field, id)
      JOIN wallpaper_attribute_values v ON v.id = used.id
+     WHERE ($1::bigint IS NULL OR g.collection_id = $1::bigint)
      UNION
      SELECT 'manufacturer', m.id, m.name FROM manufacturers m
      JOIN wallpaper_collections c ON c.manufacturer_id = m.id
-     WHERE EXISTS (SELECT 1 FROM wallpaper_groups g WHERE g.collection_id = c.id)
-     ORDER BY label, id`
+     WHERE ($1::bigint IS NULL OR c.id = $1::bigint)
+       AND EXISTS (SELECT 1 FROM wallpaper_groups g WHERE g.collection_id = c.id)
+     ORDER BY label, id`, [collectionId]
   )
   const filters: CatalogReference['filters'] = {
     pattern: [], material: [], manufacturer: [], waterResistance: [], wallpaperType: [],

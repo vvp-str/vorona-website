@@ -2,15 +2,17 @@ export { default } from '../../../pages/wallpapers/catalog/index'
 export { CatalogErrorBoundary as ErrorBoundary } from '../../../pages/wallpapers/catalog/index'
 
 import { parseCatalogQuery } from '../../../modules/wallpapers/catalog/query'
-import { readCatalog } from '../../../modules/wallpapers/catalog/read.server'
+import { readCatalog, readCollectionBanner } from '../../../modules/wallpapers/catalog/read.server'
 import { readCatalogReference } from '../../../modules/wallpapers/catalog/reference.server'
 export { readOnlyAction as action } from '../../../infrastructure/http/read-only.server'
 
 export async function loader({ request }: { request: Request }) {
+  const query = parseCatalogQuery(new URL(request.url).searchParams)
   const [catalog, reference] = await Promise.all([
-    readCatalog(parseCatalogQuery(new URL(request.url).searchParams)), readCatalogReference(),
+    readCatalog(query), readCatalogReference(undefined, query.collectionId),
   ])
-  return { catalog, reference }
+  const banner = query.collectionId ? await readCollectionBanner(query.collectionId) : []
+  return { catalog, reference, banner }
 }
 
 export function meta() {

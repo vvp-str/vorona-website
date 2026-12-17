@@ -1,7 +1,7 @@
 .search-screen { min-height: 100dvh; padding-bottom: 110px; }
 .search-screen__top { display: flex; align-items: center; gap: 20px; padding: 30px 20px; }
 .search-screen__top .product-search { flex: 1; }
-.search-screen__cancel { border: 0; padding: 0; background: transparent; color: var(--color-on-accent); font-size: 14px; font-weight: 600; cursor: pointer; }
+.search-screen__cancel { border: 0; padding: 0; background: transparent; color: var(--color-text); font-size: 14px; font-weight: 600; cursor: pointer; }
 .search-screen--focused .product-search input { border-color: var(--color-text); }
 .search-screen--focused .product-search input:focus-visible { outline: none; }
 .search-screen__suggestions { padding-inline: 20px; }
@@ -12,17 +12,18 @@
 .search-screen__tile img { object-fit: cover; opacity: .56; transition: opacity var(--motion-fast) ease; }
 .search-screen__tile:hover img { opacity: .75; }
 .search-screen__tile span { position: relative; padding-inline: 8px; }
-.search-screen__recent { padding: 26px 30px; min-height: 150px; }
-.search-screen__recent h2 { margin: 0; font-size: 12px; font-weight: 600; }
+.search-screen__recent { padding: 0 30px 26px; min-height: 150px; }
+.search-screen__recent h2 { margin: 0; font-size: 14px; font-weight: 600; }
 .search-screen__recent ul { padding: 0; margin: 20px 0; list-style: none; }
-.search-screen__recent a { display: block; padding-block: 12px; font-size: 14px; }
+.search-screen__recent a { display: flex; align-items: center; gap: 16px; padding-block: 12px; font-size: 14px; }
+.search-screen__recent a .design-icon { flex-shrink: 0; }
 .search-screen--focused .floating-navigation { display: none; }
 .product-search--screen .product-search__results { top: 72px; left: calc(-1 * var(--public-gutter)); right: auto; width: 100vw; border: 0; border-radius: 0; padding: 30px; box-shadow: none; max-height: calc(100dvh - 130px); }
 .search-screen__suggestions, .search-screen__recent { animation: search-content-in var(--motion-expand) var(--motion-ease); }
 /* A 16px native input avoids focus zoom on iOS; scaling preserves the 12px design. */
 @media (max-width: 1199px) {
-  .product-search--screen form { height: 42px; }
-  .product-search--screen input { width: calc(100% / .75); height: 56px; padding-inline: calc(20px / .75); border-width: calc(1px / .75); border-radius: calc(10px / .75); font-size: 16px; transform: scale(.75); transform-origin: left top; }
+  .product-search--screen form { height: 48px; }
+  .product-search--screen input { width: calc(100% / .75); height: 64px; padding-left: calc(20px / .75); padding-right: calc(50px / .75); border-radius: calc(10px / .75); font-size: calc(14px / .75); transform: scale(.75); transform-origin: left top; }
 }
 @keyframes search-content-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 599px) {

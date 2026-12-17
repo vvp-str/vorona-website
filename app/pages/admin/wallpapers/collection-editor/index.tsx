@@ -54,7 +54,7 @@ export default function CollectionForm() {
           setCover([collection.cover_media_id])
           setGroups(editableGroups(collection))
         } else {
-          setGroups([newGroup('wallpaper'), newGroup('panel')])
+          setGroups([])
         }
         setReference(values)
         setReady(true)
@@ -86,9 +86,10 @@ export default function CollectionForm() {
       const number = groups.slice(0, index + 1).filter((item) => item.kind === group.kind).length
       const label = `${group.kind === 'wallpaper' ? 'Обои' : 'Панно'} · группа ${number}`
       if (!group.patternId || !group.materialId || !group.waterResistanceId) return `${label}: выберите узор, материал и влагостойкость. Если группа не нужна, удалите её.`
-      if (!group.products.length || group.products.some((item) => !item.article.trim() || !item.imageMediaId)) return `${label}: укажите артикул и загрузите его изображение.`
+      const products = group.products.filter((item) => item.id || item.article.trim() || item.imageMediaId)
+      if (!products.length || products.some((item) => !item.article.trim() || !item.imageMediaId)) return `${label}: укажите артикул и загрузите его изображение.`
       if (!group.products.some((item) => item.key === group.mainKey)) return `${label}: выберите главный артикул кружком в углу карточки.`
-      for (const item of group.products) {
+      for (const item of products) {
         if (articles.has(item.article)) return `Артикул ${item.article} указан несколько раз.`
         articles.add(item.article)
       }
@@ -111,7 +112,7 @@ export default function CollectionForm() {
         id: group.id, kind: group.kind, description: group.description,
         patternId: group.patternId, materialId: group.materialId, waterResistanceId: group.waterResistanceId,
         mainArticle: group.products.find((item) => item.key === group.mainKey)!.article,
-        products: group.products.map(({ id: productId, article, imageMediaId }) => ({ id: productId, article, imageMediaId })),
+        products: group.products.filter((item) => item.id || item.article.trim() || item.imageMediaId).map(({ id: productId, article, imageMediaId }) => ({ id: productId, article, imageMediaId })),
         interiorMediaIds: group.interiorMediaIds,
       })),
     }
@@ -165,9 +166,8 @@ export default function CollectionForm() {
       <Link className="admin-back" to={id ? '/admin/wallpapers/list' : '/admin/wallpapers'}>← Назад</Link>
       <header className="collection-heading">
         <div><span className="collection-eyebrow">АДМИН-ПАНЕЛЬ / ОБОИ</span><h1>{id ? 'Редактирование коллекции' : 'Новая коллекция'}</h1><p>Обои и панно · Управление коллекцией</p></div>
-        <span className="collection-status">{dirty ? 'Есть изменения' : id ? 'Все изменения сохранены' : 'Не сохранено'}</span>
+        {id ? <button className="collection-delete" type="button" disabled={saving} onClick={removeCollection}>Удалить коллекцию</button> : <span className="collection-status">Не сохранено</span>}
       </header>
-      {id && <button type="button" disabled={saving} onClick={removeCollection}>Удалить коллекцию</button>}
       <form className="collection-form" onSubmit={save} noValidate onChange={() => { setDirty(true); setNotice('') }}>
         <section className="collection-overview">
           <div className="collection-overview__grid">
@@ -175,7 +175,7 @@ export default function CollectionForm() {
               <div className="section-heading"><h2>О коллекции</h2><p>Основная информация и обложка</p></div>
               <label>Название коллекции<input required disabled={saving} maxLength={300} value={name} onChange={(event) => setName(event.target.value)} /></label>
               <label>Производитель<select required disabled={saving} value={manufacturerId} onChange={(event) => setManufacturerId(event.target.value)}>
-                <option value="">Выберите производителя</option>
+                <option value="" hidden></option>
                 {reference.manufacturers.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
                 <option value="new">Добавить производителя</option>
               </select></label>

@@ -5,9 +5,10 @@ import SearchIcon from './icons/SearchIcon'
 import CloseIcon from './icons/CloseIcon'
 import ChevronIcon from './icons/ChevronIcon'
 import NoVariantsIcon from './icons/NoVariantsIcon'
+import SearchClearIcon from './icons/SearchClearIcon'
 
 const icons = {
-  menu: MenuIcon, filters: FiltersIcon, 'filters-plain': FiltersIcon, close: CloseIcon, chevron: ChevronIcon,
+  menu: MenuIcon, filters: FiltersIcon, 'filters-plain': FiltersIcon, close: CloseIcon, 'search-clear': SearchClearIcon, chevron: ChevronIcon,
   home: HomeIcon, search: SearchIcon, 'no-variants': NoVariantsIcon,
   'menu-round': MenuIcon, 'menu-square': MenuIcon, 'home-round': HomeIcon,
 }

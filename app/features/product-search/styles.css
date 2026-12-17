@@ -1,12 +1,38 @@
 .product-search { position: relative; width: 100%; min-width: 0; }
-.product-search input { display: block; width: 100%; min-width: 0; height: 42px; padding: 0 20px; border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-text); background: var(--color-surface); font-size: 12px; letter-spacing: .05em; }
+.product-search form { position: relative; }
+.product-search input { display: block; width: 100%; min-width: 0; height: 48px; padding: 0 20px; border: 0; border-radius: 10px; color: var(--color-text); background: var(--color-surface); font-size: 14px; letter-spacing: .05em; }
 .product-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.product-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.product-search input { padding-right: 50px; }
+.product-search__clear { position: absolute; z-index: 3; right: 12px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: var(--color-text); cursor: pointer; }
 .product-search input:focus-visible { outline: 1px solid var(--color-text); outline-offset: 0; }
 .product-search__results { position: absolute; z-index: 20; top: calc(100% + 10px); left: 0; right: 0; max-height: 50dvh; overflow-y: auto; padding: calc(15 * var(--u)); border: 1px solid var(--color-divider); border-radius: calc(12 * var(--u)); background: var(--color-background); box-shadow: 0 8px 24px #00000012; }
 .product-search__results a { display: flex; justify-content: space-between; gap: 15px; padding: calc(12 * var(--u)); border-radius: calc(8 * var(--u)); }
 .product-search__results a:hover { background: var(--color-surface); }
 .product-search__results p { padding: calc(10 * var(--u)); margin: 0; }
 .product-search__results small { color: var(--color-text-muted); }
+.product-search__results a > .design-icon { display: none; }
+.product-search__shortcuts { display: none; }
+@media (min-width: 1200px) {
+  .product-search--inline.product-search--active { z-index: 40; }
+  .product-search--inline.product-search--active::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--color-backdrop); }
+  .product-search--inline.product-search--active input { position: relative; z-index: 1; }
+  .product-search--inline.product-search--active input { background: #fff; color: #1e1e1e; }
+  .product-search--inline.product-search--active .product-search__clear { color: #1e1e1e; }
+  .public-page .product-search--inline.product-search--active .product-search__clear:hover > .design-icon { color: #1e1e1e; }
+  .product-search--inline .product-search__results, .product-search__shortcuts { position: absolute; top: calc(100% + 10px); left: 0; right: 0; z-index: 2; background: var(--color-background); border: 0; border-radius: 12px; box-shadow: 0 8px 24px #00000020; }
+  .product-search--inline .product-search__results { max-height: min(320px, 45dvh); padding: 10px; }
+  .product-search--inline .product-search__results a { justify-content: flex-start; align-items: center; gap: 15px; font-size: 14px; }
+  .product-search--inline .product-search__results a > .design-icon { display: inline-grid; }
+  .product-search--inline .product-search__results small { margin-left: auto; }
+  .product-search--inline .product-search__no-results { display: none; }
+  .product-search__shortcuts { display: block; padding: 20px; }
+  .product-search__shortcuts h2 { font-size: 14px; margin: 0 0 15px; }
+  .product-search__shortcut-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .product-search__shortcut-grid a { display: grid; position: relative; place-items: center; min-height: 85px; overflow: hidden; border-radius: 12px; color: #fff; font-weight: 600; }
+  .product-search__shortcut-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); }
+  .product-search__shortcut-grid span { position: relative; padding: 5px; text-align: center; }
+}
 .product-search__results { animation: search-results-in var(--motion-expand) var(--motion-ease); }
 @keyframes search-results-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .product-search__results { animation: none; } }

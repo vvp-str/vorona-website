@@ -36,3 +36,17 @@
 .admin-collection a { gap: 5px; border-radius: 16px; }
 .admin-collection img { aspect-ratio: 1; border-radius: 16px; }
 .admin-collection-create { display: grid; place-items: center; width: 150px; height: 150px; border: 1px solid var(--color-text); border-radius: 16px; font-size: 40px; text-decoration: none; background: var(--color-surface); }
+
+.admin-collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.admin-collection { width: auto; padding: 10px; border: 1px solid transparent; border-radius: 16px; }
+.admin-collection:hover, .admin-collection:focus-within { border-color: var(--color-accent); }
+.admin-collection a:hover { outline: none; }
+.admin-collection a { font-size: 14px; font-weight: 600; }
+.admin-collection-create { width: 100%; height: auto; aspect-ratio: 1; }
+
+.admin-collection:hover, .admin-collection:focus-within { border-color: transparent; }
+.admin-collection__image { display: block; overflow: hidden; border-radius: 16px; }
+.admin-collection__image img { transition: transform 300ms ease; }
+@media (hover: hover) { .admin-collection a:hover img { transform: scale(1.04); } }
+
+.admin-collection-create { border: 0; }

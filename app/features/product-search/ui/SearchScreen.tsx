@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import type { SearchResolution } from '../../../modules/search/types'
 import ProductSearch from '..'
 import FloatingNavigation from '../../../shared/ui/floating-navigation'
+import DesignIcon from '../../../shared/ui/design-icon'
 import { readRecentSearches, recentSearchesKey, searchShortcuts } from '../model'
 import './search-screen.css'
 
@@ -63,7 +64,7 @@ export default function SearchScreen({ open, onClose }: { open: boolean; onClose
       {focused && <button className="search-screen__cancel" type="button" onClick={cancel}>Отмена</button>}
     </div>
     {focused ? <section className="search-screen__recent" aria-label="Последние запросы">
-      {!text.trim() && <><h2>Последние запросы</h2><ul>{recent.map((query) => <li key={query}><Link to={`/catalog/wallpapers?${new URLSearchParams({ q: query })}`} onClick={(event) => { void repeat(query, event) }}>{query}</Link></li>)}</ul></>}
+      {!text.trim() && <><h2>Последние запросы</h2><ul>{recent.map((query) => <li key={query}><Link to={`/catalog/wallpapers?${new URLSearchParams({ q: query })}`} onClick={(event) => { void repeat(query, event) }}><DesignIcon name="search" /><span>{query}</span></Link></li>)}</ul></>}
     </section> : <section className="search-screen__suggestions" aria-label="Часто ищут">
       <h2>Часто ищут</h2>
       <div className="search-screen__tiles">{searchShortcuts.map((item) => <Link className="search-screen__tile" key={item.label} style={{ '--mobile-order': item.mobileOrder } as CSSProperties} to={item.href || `/catalog/wallpapers?${new URLSearchParams({ q: item.query! })}`} onClick={() => { if (item.query) remember(item.query); onClose() }}>

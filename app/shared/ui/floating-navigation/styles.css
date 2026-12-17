@@ -1,7 +1,7 @@
 .floating-navigation { display: none; }
 @media (max-width: 1199px) {
   .floating-navigation { display: flex; position: fixed; z-index: 25; bottom: max(var(--floating-bottom), env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); gap: 10px; }
-  .floating-navigation > * { display: grid; place-items: center; width: var(--floating-button-width); height: var(--floating-button-height); border-radius: 9px; color: var(--color-text); background: var(--color-background); box-shadow: 0 0 4.4px rgb(235 235 235 / 31%); }
+  .floating-navigation > * { display: grid; place-items: center; width: calc(var(--floating-button-width) + 4px); height: calc(var(--floating-button-height) + 4px); border-radius: 9px; color: var(--color-text); background: var(--color-background); box-shadow: 0 2px 10px rgb(0 0 0 / 14%); }
   .floating-navigation :is([aria-current="page"], [aria-pressed="true"]) path { stroke-width: 3px; }
   .floating-navigation path { transition: stroke-width var(--motion-fast) ease; }
 }
